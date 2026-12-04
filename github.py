@@ -1,7 +1,7 @@
 import net
 
 from constants import HEADERS
-from repo import Repository
+from models.repo import Repository
 
 
 def fetch_repos(user: str) -> list[Repository]:

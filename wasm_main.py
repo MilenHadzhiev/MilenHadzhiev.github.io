@@ -28,7 +28,7 @@ from constants import (
     ICON_GITHUB,
 )
 from github import fetch_profile, fetch_repos, fetch_social_accounts
-from repo import Repository
+from models.repo import Repository
 
 
 def requested_account() -> str:
@@ -105,10 +105,6 @@ def render_languages(languages: dict[str, float]) -> str:
         for name, pct in languages.items()
     )
     return f'<div class="lang-bar" aria-hidden="true">{bar}</div><ul class="lang-legend">{legend}</ul>'
-
-
-def icon(paths: str, view: int = 16) -> str:
-    return f'<svg class="icon" viewBox="0 0 {view} {view}" aria-hidden="true">{paths}</svg>'
 
 
 def safe_url(url: str | None) -> str:

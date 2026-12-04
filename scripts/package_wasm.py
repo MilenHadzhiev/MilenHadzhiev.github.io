@@ -15,7 +15,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'build' / 'cpython'
 CROSS = SRC / 'cross-build' / 'wasm32-wasip1'
 
-APP_MODULES = ['wasm_main.py', 'github.py', 'net.py', 'repo.py', 'release.py', 'constants.py']
+APP_MODULES = [
+    'wasm_main.py', 'github.py', 'net.py', 'constants.py',
+    'models/__init__.py', 'models/repo.py', 'models/release.py',
+]
 
 STDLIB_MODULES = [
     '__future__', '_collections_abc', '_colorize', '_py_warnings', '_sitebuiltins',

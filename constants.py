@@ -1,4 +1,5 @@
 import os
+import re
 
 TOKEN = os.environ.get('GITHUB_TOKEN')
 
@@ -30,6 +31,10 @@ LANGUAGE_COLORS = {
     'PHP': '#4f5d95', 'Dockerfile': '#384d54', 'Makefile': '#427819',
     'Jupyter Notebook': '#da5b0b', 'Lua': '#000080', 'Dart': '#00b4ab',
 }
+
+
+def icon(paths: str, view: int = 16) -> str:
+    return f'<svg class="icon" viewBox="0 0 {view} {view}" aria-hidden="true">{paths}</svg>'
 
 
 MONTHS = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
