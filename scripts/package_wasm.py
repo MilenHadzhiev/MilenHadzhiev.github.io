@@ -15,10 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'build' / 'cpython'
 CROSS = SRC / 'cross-build' / 'wasm32-wasip1'
 
-APP_MODULES = [
-    'wasm_main.py', 'github.py', 'net.py', 'constants.py',
-    'models/__init__.py', 'models/repo.py', 'models/release.py',
-]
+APP_MODULES = ['wasm_main.py', 'github.py', 'net.py', 'constants.py']
+APP_PACKAGES = ['models', 'views']
 
 STDLIB_MODULES = [
     '__future__', '_collections_abc', '_colorize', '_py_warnings', '_sitebuiltins',
@@ -59,6 +57,9 @@ def main() -> None:
     with zipfile.ZipFile(ROOT / 'app.zip', 'w', zipfile.ZIP_STORED) as zf:
         for name in APP_MODULES:
             zf.write(ROOT / name, name)
+        for package in APP_PACKAGES:
+            for path in sorted((ROOT / package).glob('*.py')):
+                zf.write(path, path.relative_to(ROOT).as_posix())
 
     for name in ('main.wasm', 'stdlib.zip', 'app.zip'):
         print(f'{name}: {(ROOT / name).stat().st_size / 1e6:.1f} MB')
